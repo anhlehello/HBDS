@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+
+/* ---- FLOAT ANIMATIONS (bạn đã có) ---- */
+@keyframes floatUpSlow {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-800px);
+  }
+}
+
+@keyframes floatUpMedium {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-850px);
+  }
+}
+
+.float-slow {
+  animation: floatUpSlow 15s linear forwards;
+}
+
+.float-medium {
+  animation: floatUpMedium 14s linear forwards;
+}
+
+/* chữ xuất hiện từ dưới lên */
+@keyframes textReveal {
+  0% { opacity: 0; transform: translateY(50px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.text-appear {
+  animation: textReveal 2s ease-out forwards;
+  animation-delay: 16.5s;
+}
